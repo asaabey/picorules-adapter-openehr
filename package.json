@@ -1,0 +1,48 @@
+{
+  "name": "picorules-adapter-openehr",
+  "version": "0.1.0",
+  "description": "openEHR data adapter for the Picorules JS evaluator — evaluate clinical ruleblocks against openEHR CDRs via AQL",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "picorules",
+    "openehr",
+    "aql",
+    "adapter",
+    "clinical",
+    "decision-support",
+    "ehr",
+    "archetype"
+  ],
+  "author": "TKC",
+  "license": "MIT",
+  "dependencies": {
+    "picorules-compiler-js-core": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  }
+}
